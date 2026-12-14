@@ -63,13 +63,13 @@ with hand-written example numbers proves nothing.
 
 | metric | baseline (hazards on) | fixed |
 |---|---|---|
-| ticks in 3 s | 1076 | 2995 |
-| p50 lateness | 64.3 µs | 65.2 µs |
-| p99 lateness | 18 339 µs | 98.6 µs |
-| WCET | 20 051 µs | 803 µs |
-| stalls (> 2 periods) | 141 | 1 |
+| ticks in 3 s | 1066 | 3000 |
+| p50 lateness | 64.9 µs | 67.9 µs |
+| p99 lateness | 18 344.6 µs | 104.7 µs |
+| WCET | 20 061.5 µs | 577.8 µs |
+| stalls (> 2 periods) | 141 | 0 |
 | safe-stops | 141 | 0 |
-| verdict (`--profile host`) | FAIL | PASS |
+| verdict (`--profile host`) | FAIL (miss ratio 13.23 %) | PASS |
 
 The baseline loses two thirds of its periods: that is `PG001` (coalescing) plus `PG011` (a `fprintf` per
 tick) plus a 20 ms mutex hold, which is what the trace looks like when the three mechanisms combine.

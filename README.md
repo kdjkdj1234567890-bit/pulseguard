@@ -13,19 +13,19 @@ POSIX platform layer that keeps the QNX semantics that matter.
 
 ```
 $ pulseguard report demo/baseline.csv --profile host
-ticks      1076  period 1.000 ms
-lateness   p50 64.3 us   p99 18339.0 us   max 19124.8 us
-exec       WCET 20050.7 us
-stalls     141 ticks landed >2 periods after their predecessor (longest gap 20061.6 us)
-states     LATE=142  OK=793  SAFESTOP=141
-verdict    FAIL: p99 lateness 18339.0 us exceeds 8000 us; miss ratio 13.10% exceeds 1.50%
+ticks      1066  period 1.000 ms
+lateness   p50 64.9 us   p99 18344.6 us   max 19156.6 us
+exec       WCET 20061.5 us
+stalls     141 ticks landed >2 periods after their predecessor (longest gap 20071.5 us)
+states     LATE=142  OK=783  SAFESTOP=141
+verdict    FAIL: p99 lateness 18344.6 us exceeds 8000 us; miss ratio 13.23% exceeds 1.50%
 
 $ pulseguard report demo/fixed.csv --profile host
-ticks      2995  period 1.000 ms
-lateness   p50 65.2 us   p99 98.6 us   max 6682.2 us
-exec       WCET 802.7 us
-stalls     1 ticks landed >2 periods after their predecessor (longest gap 7612.9 us)
-states     OK=2994  OVERRUN=1
+ticks      3000  period 1.000 ms
+lateness   p50 67.9 us   p99 104.7 us   max 628.1 us
+exec       WCET 577.8 us
+stalls     0 ticks landed >2 periods after their predecessor (longest gap 1557.0 us)
+states     OK=3000
 verdict    PASS
 ```
 
@@ -132,7 +132,7 @@ connection is in the source, not the README:
 | `qnx/mkqnximage.args`, `qnx/run-qemu.sh` | a bootable QNX 8.0 QEMU image and the command that runs it, trace captured off the serial line |
 | `pulseguard/rules/*.py` | the rule set is written in QNX terms: pulse codes, `SIGEV_FLAG_OVERWRITE`, REPLY state, `PTHREAD_PRIO_INHERIT`, `dcmd`, `_PULSE_CODE_MINAVAIL` |
 | `pulseguard report` | consumes the CSV written on the target and applies a 1 kHz QNX design target |
-| `docs/VALIDATION.md` | the scanner run over 680 files of a public QNX 8 BSP, with the 11 findings it produced |
+| `docs/VALIDATION.md` | the scanner run over 680 files of a public QNX 8 BSP, with the 13 findings it produced (2 errors, 11 warnings) |
 
 The whole loop is portable by construction: `pg_platform.h` has exactly two implementations, so the
 application and the probe compile unchanged for QNX and for the host. `#ifdef __QNX__` is not used to
@@ -195,6 +195,12 @@ tests/fixtures/        13 failing + 13 passing C files, one pair per rule
 docs/                  RULES, DESIGN, QNX, VALIDATION
 demo/                  measured traces and HTML reports
 ```
+
+## CI
+
+`ci/github-actions.yml` is the workflow: rule fixtures, host build, self-scan, a measured run checked
+against the host profile, and a SARIF upload. It is kept as a template because the GitHub App connected
+to this account may not push workflow files; copy it to `.github/workflows/ci.yml` after cloning.
 
 ## Demo video
 
