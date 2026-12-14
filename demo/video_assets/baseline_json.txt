@@ -1,0 +1,23 @@
+{
+  "trace": "demo/baseline.csv",
+  "ticks": 1066,
+  "period_ns": 1000000,
+  "p50_late_ns": 64861,
+  "p99_late_ns": 18344623,
+  "max_late_ns": 19156627,
+  "wcet_ns": 20061518,
+  "longest_gap_ns": 20071528,
+  "stalls": 141,
+  "states": {
+    "OK": 783,
+    "LATE": 142,
+    "SAFESTOP": 141
+  },
+  "profile": "host",
+  "pass": false,
+  "reasons": [
+    "p99 lateness 18344.6 us exceeds 8000 us",
+    "miss ratio 13.23% exceeds 1.50%",
+    "WCET 20061.5 us exceeds the 15000 us budget"
+  ]
+}

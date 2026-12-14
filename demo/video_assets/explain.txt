@@ -1,0 +1,7 @@
+PG001  [error]  Periodic pulse silently coalesces (tick loss)
+
+why it matters:
+  A QNX timer sigevent with SIGEV_FLAG_OVERWRITE replaces an undelivered pulse. The RTOS behaves exactly as documented, but the control loop loses whole periods without any observable error, so deadline misses are invisible until hardware misbehaves.
+
+fix:
+  Drop SIGEV_FLAG_OVERWRITE from the periodic pulse and verify timer_getoverrun() == 0 each tick, or run the loop on an absolute CLOCK_MONOTONIC deadline and count skipped periods.

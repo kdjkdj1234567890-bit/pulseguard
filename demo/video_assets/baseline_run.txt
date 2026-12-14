@@ -1,0 +1,2 @@
+note: SCHED_FIFO not granted (Operation not permitted). Host runs are non-real-time;
+summary label=baseline ticks=1066 late_or_miss=283 max_late_us=19156 safestops=141 coalesced=0 rt=eprem pi=off io=on overwrite=on

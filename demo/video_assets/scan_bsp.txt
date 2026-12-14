@@ -1,0 +1,42 @@
+
+../validation/Raspberry-QNX/Bsp_Rasp/src/hardware/devb/mmcsd/sim.c
+    222:16  PG004 ERROR  'mmc_control_thread' receives messages but never replies: a sender stays REPLY-blocked with no timeout
+         | if ((rcvid = MsgReceivev(mmc_ctrl.chid, &iov, 1, NULL)) == -1)
+         MsgSend() blocks the caller until the server replies, errors, or dies. A receive loop with no
+         MsgReply()/MsgError() on some path leaves the client in REPLY state for ever; on QNX the
+         client's own watchdog then fires and the system enters safe-stop with no clue why. This is the
+         most common cause of 'the GUI froze' in a QNX system.
+         fix: Call MsgReply() or MsgError(rcvid, ...) on every exit path of the receive loop.
+         patch: Reply on every path, including unknown message types and error cases: MsgError(rcvid, ENOSYS) costs one line and turns a hang into a diagnosable error.
+    298:6   PG003 WARN   CLOCK_REALTIME used for timing: an NTP step or a manual clock change jumps the timeline
+         | if(timer_create(CLOCK_REALTIME, &event, &hba->simq->timerid) == -1) {
+         patch: Use CLOCK_MONOTONIC for every interval, deadline and jitter measurement. Keep CLOCK_REALTIME only for timestamps you show to a human.
+    337:3   PG002 WARN   relative sleep inside a periodic loop: the period drifts by the work time of every iteration
+         | delay(1);
+         patch: Use timer_settime() with TIMER_ABSTIME and add the fixed period to the deadline each round, or use MsgReceive with a timeout on the tick channel.
+
+../validation/Raspberry-QNX/Bsp_Rasp/src/hardware/devb/mmcsd/sim_mmc.c
+     93:16  PG004 ERROR  'mmc_wait_command' receives messages but never replies: a sender stays REPLY-blocked with no timeout
+         | if ((rcvid = MsgReceivev(hba->chid, &iov, 1, NULL)) == -1)
+         MsgSend() blocks the caller until the server replies, errors, or dies. A receive loop with no
+         MsgReply()/MsgError() on some path leaves the client in REPLY state for ever; on QNX the
+         client's own watchdog then fires and the system enters safe-stop with no clue why. This is the
+         most common cause of 'the GUI froze' in a QNX system.
+         fix: Call MsgReply() or MsgError(rcvid, ...) on every exit path of the receive loop.
+         patch: Reply on every path, including unknown message types and error cases: MsgError(rcvid, ENOSYS) costs one line and turns a hang into a diagnosable error.
+
+../validation/Raspberry-QNX/Bsp_Rasp/src/hardware/devb/mmcsd/arm/at91sam9g45.le/sim_at91sam9g45.c
+    102:3   PG002 WARN   relative sleep inside a periodic loop: the period drifts by the work time of every iteration
+         | delay (1);
+         patch: Use timer_settime() with TIMER_ABSTIME and add the fixed period to the deadline each round, or use MsgReceive with a timeout on the tick channel.
+    156:3   PG002 WARN   relative sleep inside a periodic loop: the period drifts by the work time of every iteration
+         | delay (1);
+         patch: Use timer_settime() with TIMER_ABSTIME and add the fixed period to the deadline each round, or use MsgReceive with a timeout on the tick channel.
+    494:5   PG002 WARN   relative sleep inside a periodic loop: the period drifts by the work time of every iteration
+         | nanosleep( &uswait, NULL);
+         patch: Use timer_settime() with TIMER_ABSTIME and add the fixed period to the deadline each round, or use MsgReceive with a timeout on the tick channel.
+    659:4   PG002 WARN   relative sleep inside a periodic loop: the period drifts by the work time of every iteration
+         | delay(5);
+         patch: Use timer_settime() with TIMER_ABSTIME and add the fixed period to the deadline each round, or use MsgReceive with a timeout on the tick channel.
+
+../validation/Raspberry-QNX/Bsp_Rasp/src/hardware/devb/mmcsd/chipsets/sim_sta2x11.c

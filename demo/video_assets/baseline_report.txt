@@ -1,0 +1,8 @@
+trace      demo/baseline.csv
+profile    host  (CI runner without CAP_SYS_NICE: thresholds sit above the runner's own noise floor, so what is measured here is the effect of a code change, not a latency guarantee)
+ticks      1066  period 1.000 ms
+lateness   p50 64.9 us   p99 18344.6 us   max 19156.6 us
+exec       WCET 20061.5 us
+stalls     141 ticks landed >2 periods after their predecessor (longest gap 20071.5 us)
+states     LATE=142  OK=783  SAFESTOP=141
+verdict    FAIL: p99 lateness 18344.6 us exceeds 8000 us; miss ratio 13.23% exceeds 1.50%; WCET 20061.5 us exceeds the 15000 us budget

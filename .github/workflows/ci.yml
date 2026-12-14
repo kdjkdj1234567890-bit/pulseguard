@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Rule fixtures (13 rules x failing/passing)
+        run: python -m pulseguard selftest
+      - name: Build the probe and the demo loop
+        run: make
+      - name: Scan this repository
+        run: python -m pulseguard scan src/
+      - name: Measure the loop and check the deadline
+        run: |
+          mkdir -p demo
+          build/safety_loop --label ci --duration-ms 2000 --overwrite off --io off --pi on \
+            --logger-hold-us 500 --safestop-factor 20 --budget-us 1500 --trace demo/ci.csv
+          python -m pulseguard report demo/ci.csv --profile host
+      - name: SARIF for code scanning
+        if: always()
+        run: python -m pulseguard scan . --sarif > pulseguard.sarif
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pulseguard-reports
+          path: |
+            pulseguard.sarif
+            demo/*.csv
+
+  # The QNX target build needs a machine with the SDP installed: it is licensed
+  # per developer and cannot be fetched inside a hosted runner. Uncomment and run
+  # on a self-hosted runner that has ~/qnx800 (see docs/QNX.md).
+  #
+  # qnx:
+  #   runs-on: [self-hosted, linux, qnx-sdp]
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: source $HOME/qnx800/qnxsdp-env.sh && make -f qnx/Makefile
+  #     - run: source $HOME/qnx800/qnxsdp-env.sh && mkqnximage --args=qnx/mkqnximage.args --build
+  #     - run: ./qnx/run-qemu.sh

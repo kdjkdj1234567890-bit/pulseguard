@@ -1,0 +1,17 @@
+{
+  "trace": "demo/fixed.csv",
+  "ticks": 3000,
+  "period_ns": 1000000,
+  "p50_late_ns": 67936,
+  "p99_late_ns": 104716,
+  "max_late_ns": 628077,
+  "wcet_ns": 577779,
+  "longest_gap_ns": 1556980,
+  "stalls": 0,
+  "states": {
+    "OK": 3000
+  },
+  "profile": "host",
+  "pass": true,
+  "reasons": []
+}

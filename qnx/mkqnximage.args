@@ -1,0 +1,20 @@
+# mkqnximage arguments for the pulseguard demo image.
+#
+#   source $QNX_SDP/qnxsdp-env.sh
+#   mkqnximage --args=qnx/mkqnximage.args --build
+#
+# The resulting image boots procnto + the pulseguard safety loop under QEMU and
+# streams the probe trace to the serial console, so `pulseguard report` can read
+# it straight off the terminal:
+
+--type=qemu
+--arch=x86_64
+--data-size=512M
+--hostname=pulseguard
+--users=root:nopass
+--ssh-keys=none
+--initial-commands=/proc/boot/rc.local
+
+# rc.local (installed by the image) is:
+#   /proc/boot/safety_loop --label qemu-target --duration-ms 5000 --trace /dev/ser1
+# so the CSV trace lands on the serial console at 115200 baud.

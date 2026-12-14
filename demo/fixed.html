@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>pulseguard probe report</title>
+<style>
+:root { color-scheme: dark; }
+body { margin:0; background:#0d1117; color:#c9d1d9; font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+header { padding:24px 32px; border-bottom:1px solid #21262d; background:#010409; }
+h1 { margin:0 0 4px; font-size:20px; color:#e6edf3; }
+h2 { font-size:15px; margin:28px 32px 8px; color:#e6edf3; }
+.meta { color:#8b949e; font-size:12px; }
+main { padding:8px 32px 40px; }
+table { border-collapse:collapse; width:100%; margin:8px 0 24px; }
+th,td { text-align:left; padding:6px 10px; border-bottom:1px solid #21262d; vertical-align:top; }
+th { color:#8b949e; font-weight:600; font-size:12px; text-transform:uppercase; }
+.sev-error { color:#f85149; } .sev-warning { color:#d29922; } .sev-info { color:#58a6ff; }
+.rule { color:#8b949e; }
+pre { margin:4px 0; padding:8px 10px; background:#161b22; border-left:3px solid #30363d; overflow-x:auto; }
+.kpi { display:flex; gap:28px; flex-wrap:wrap; margin:12px 0 8px; }
+.kpi div { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:10px 16px; min-width:130px; }
+.kpi b { display:block; font-size:22px; color:#e6edf3; }
+.pass { color:#3fb950; font-weight:700; } .fail { color:#f85149; font-weight:700; }
+.bar { height:10px; background:#58a6ff; }
+footer { color:#484f58; font-size:11px; padding:0 32px 32px; }
+</style></head><body>
+<header><h1>pulseguard probe report</h1><div class="meta">trace: demo/fixed.csv &middot; SLO: period 1.00 ms, budget 2500 µs, p99 late ≤ 8000 µs</div></header>
+<main>
+<div class="kpi">
+  <div>ticks<b>3000</b></div>
+  <div>period<b>1000.000 ms</b></div>
+  <div>p50 late<b>67.9 µs</b></div>
+  <div>p99 late<b>104.7 µs</b></div>
+  <div>max late<b>628.1 µs</b></div>
+  <div>WCET<b>577.8 µs</b></div>
+  <div>misses<b>0</b></div>
+  <div>stalls<b>0</b></div>
+</div>
+<h2>Verdict against the host profile</h2>
+<p class="meta">CI runner without CAP_SYS_NICE: thresholds sit above the runner&#x27;s own noise floor, so what is measured here is the effect of a code change, not a latency guarantee</p>
+<p class="pass">PASS: all SLO checks met</p>
+<h2>Wake-up lateness distribution</h2>
+<table><tbody><tr><td class="rule">0–26 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">26–52 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">52–79 µs</td><td style="width:70%"><div class="bar" style="width:100.0%"></div></td><td>2801</td></tr><tr><td class="rule">79–105 µs</td><td style="width:70%"><div class="bar" style="width:6.0%"></div></td><td>168</td></tr><tr><td class="rule">105–131 µs</td><td style="width:70%"><div class="bar" style="width:0.6%"></div></td><td>18</td></tr><tr><td class="rule">131–157 µs</td><td style="width:70%"><div class="bar" style="width:0.2%"></div></td><td>7</td></tr><tr><td class="rule">157–183 µs</td><td style="width:70%"><div class="bar" style="width:0.1%"></div></td><td>2</td></tr><tr><td class="rule">183–209 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>1</td></tr><tr><td class="rule">209–236 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">236–262 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">262–288 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">288–314 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">314–340 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">340–366 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">366–393 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">393–419 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">419–445 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>1</td></tr><tr><td class="rule">445–471 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">471–497 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">497–523 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">523–550 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">550–576 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>1</td></tr><tr><td class="rule">576–602 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">602–628 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>1</td></tr></tbody></table>
+<h2>Tick states</h2>
+<table><tbody><tr><td class='rule'>OK</td><td>3000</td></tr></tbody></table>
+<h2>Worst ticks</h2>
+<table><thead><tr><th>seq</th><th>late µs</th><th>exec µs</th><th>state</th><th>note</th></tr></thead><tbody>
+<tr><td>554</td><td>628.1</td><td>0.2</td><td>OK</td><td></td></tr><tr><td>2759</td><td>571.1</td><td>0.2</td><td>OK</td><td></td></tr><tr><td>2781</td><td>423.6</td><td>0.2</td><td>OK</td><td></td></tr><tr><td>2750</td><td>185.5</td><td>0.2</td><td>OK</td><td></td></tr><tr><td>2451</td><td>173.4</td><td>0.2</td><td>OK</td><td></td></tr>
+</tbody></table>
+</main>
+<footer>pulseguard 1.0.0 &middot; generated 2026-12-14 09:30</footer>
+</body></html>

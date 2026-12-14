@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>pulseguard probe report</title>
+<style>
+:root { color-scheme: dark; }
+body { margin:0; background:#0d1117; color:#c9d1d9; font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+header { padding:24px 32px; border-bottom:1px solid #21262d; background:#010409; }
+h1 { margin:0 0 4px; font-size:20px; color:#e6edf3; }
+h2 { font-size:15px; margin:28px 32px 8px; color:#e6edf3; }
+.meta { color:#8b949e; font-size:12px; }
+main { padding:8px 32px 40px; }
+table { border-collapse:collapse; width:100%; margin:8px 0 24px; }
+th,td { text-align:left; padding:6px 10px; border-bottom:1px solid #21262d; vertical-align:top; }
+th { color:#8b949e; font-weight:600; font-size:12px; text-transform:uppercase; }
+.sev-error { color:#f85149; } .sev-warning { color:#d29922; } .sev-info { color:#58a6ff; }
+.rule { color:#8b949e; }
+pre { margin:4px 0; padding:8px 10px; background:#161b22; border-left:3px solid #30363d; overflow-x:auto; }
+.kpi { display:flex; gap:28px; flex-wrap:wrap; margin:12px 0 8px; }
+.kpi div { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:10px 16px; min-width:130px; }
+.kpi b { display:block; font-size:22px; color:#e6edf3; }
+.pass { color:#3fb950; font-weight:700; } .fail { color:#f85149; font-weight:700; }
+.bar { height:10px; background:#58a6ff; }
+footer { color:#484f58; font-size:11px; padding:0 32px 32px; }
+</style></head><body>
+<header><h1>pulseguard probe report</h1><div class="meta">trace: demo/baseline.csv &middot; SLO: period 1.00 ms, budget 2500 µs, p99 late ≤ 8000 µs</div></header>
+<main>
+<div class="kpi">
+  <div>ticks<b>1066</b></div>
+  <div>period<b>1000.000 ms</b></div>
+  <div>p50 late<b>64.9 µs</b></div>
+  <div>p99 late<b>18344.6 µs</b></div>
+  <div>max late<b>19156.6 µs</b></div>
+  <div>WCET<b>20061.5 µs</b></div>
+  <div>misses<b>141</b></div>
+  <div>stalls<b>141</b></div>
+</div>
+<h2>Verdict against the host profile</h2>
+<p class="meta">CI runner without CAP_SYS_NICE: thresholds sit above the runner&#x27;s own noise floor, so what is measured here is the effect of a code change, not a latency guarantee</p>
+<p class="fail">FAIL: p99 lateness 18344.6 us exceeds 8000 us; miss ratio 13.23% exceeds 1.50%; WCET 20061.5 us exceeds the 15000 us budget</p>
+<h2>Wake-up lateness distribution</h2>
+<table><tbody><tr><td class="rule">0–798 µs</td><td style="width:70%"><div class="bar" style="width:100.0%"></div></td><td>925</td></tr><tr><td class="rule">798–1596 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">1596–2395 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">2395–3193 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">3193–3991 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">3991–4789 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">4789–5587 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">5587–6386 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">6386–7184 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">7184–7982 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">7982–8780 µs</td><td style="width:70%"><div class="bar" style="width:0.0%"></div></td><td>0</td></tr><tr><td class="rule">8780–9578 µs</td><td style="width:70%"><div class="bar" style="width:0.8%"></div></td><td>7</td></tr><tr><td class="rule">9578–10376 µs</td><td style="width:70%"><div class="bar" style="width:1.1%"></div></td><td>10</td></tr><tr><td class="rule">10376–11175 µs</td><td style="width:70%"><div class="bar" style="width:1.3%"></div></td><td>12</td></tr><tr><td class="rule">11175–11973 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr><tr><td class="rule">11973–12771 µs</td><td style="width:70%"><div class="bar" style="width:1.3%"></div></td><td>12</td></tr><tr><td class="rule">12771–13569 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr><tr><td class="rule">13569–14367 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr><tr><td class="rule">14367–15166 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr><tr><td class="rule">15166–15964 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr><tr><td class="rule">15964–16762 µs</td><td style="width:70%"><div class="bar" style="width:1.1%"></div></td><td>10</td></tr><tr><td class="rule">16762–17560 µs</td><td style="width:70%"><div class="bar" style="width:1.3%"></div></td><td>12</td></tr><tr><td class="rule">17560–18358 µs</td><td style="width:70%"><div class="bar" style="width:1.3%"></div></td><td>12</td></tr><tr><td class="rule">18358–19157 µs</td><td style="width:70%"><div class="bar" style="width:1.2%"></div></td><td>11</td></tr></tbody></table>
+<h2>Tick states</h2>
+<table><tbody><tr><td class='rule'>LATE</td><td>142</td></tr><tr><td class='rule'>OK</td><td>783</td></tr><tr><td class='rule'>SAFESTOP</td><td>141</td></tr></tbody></table>
+<h2>Worst ticks</h2>
+<table><thead><tr><th>seq</th><th>late µs</th><th>exec µs</th><th>state</th><th>note</th></tr></thead><tbody>
+<tr><td>251</td><td>19156.6</td><td>14.7</td><td>SAFESTOP</td><td>late=19156us</td></tr><tr><td>442</td><td>19081.5</td><td>9.8</td><td>SAFESTOP</td><td>late=19081us</td></tr><tr><td>762</td><td>19064.6</td><td>9.0</td><td>SAFESTOP</td><td>late=19064us</td></tr><tr><td>635</td><td>19004.7</td><td>10.5</td><td>SAFESTOP</td><td>late=19004us</td></tr><tr><td>889</td><td>18825.0</td><td>15.0</td><td>SAFESTOP</td><td>late=18825us</td></tr>
+</tbody></table>
+</main>
+<footer>pulseguard 1.0.0 &middot; generated 2026-12-14 09:30</footer>
+</body></html>

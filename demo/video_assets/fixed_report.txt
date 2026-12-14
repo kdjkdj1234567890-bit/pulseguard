@@ -1,0 +1,8 @@
+trace      demo/fixed.csv
+profile    host  (CI runner without CAP_SYS_NICE: thresholds sit above the runner's own noise floor, so what is measured here is the effect of a code change, not a latency guarantee)
+ticks      3000  period 1.000 ms
+lateness   p50 67.9 us   p99 104.7 us   max 628.1 us
+exec       WCET 577.8 us
+stalls     0 ticks landed >2 periods after their predecessor (longest gap 1557.0 us)
+states     OK=3000
+verdict    PASS
